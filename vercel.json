@@ -3,6 +3,7 @@
   "outputDirectory": "_site",
   "rewrites": [
     { "source": "/calendario/admin", "destination": "/calendario/admin.html" },
+    { "source": "/admin", "destination": "/calendario/admin.html" },
     { "source": "/calendario/tv/:token", "destination": "/calendario/tv.html" }
   ],
   "headers": [

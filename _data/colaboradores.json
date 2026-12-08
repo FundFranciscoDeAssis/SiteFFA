@@ -1,0 +1,129 @@
+{
+  "titulo": "Colaboradores 2026",
+  "fotoEquipe": "/assets/Colaboradores/Colaboradores.jpg",
+  "fotoEquipeAlt": "Foto da equipe de colaboradores da Fundação",
+  "setores": [
+    {
+      "nome": "Administrativo",
+      "pessoas": [
+        {
+          "nome": "Camila Carneiro",
+          "cargo": "Administradora",
+          "foto": "/assets/Colaboradores/Camila.jpg"
+        },
+        {
+          "nome": "Mônica Meireles",
+          "cargo": "Coordenadora NID",
+          "foto": "/assets/Colaboradores/Monica.jpg"
+        },
+        {
+          "nome": "Claudiane Ferreira",
+          "cargo": "Coordenadora Financeira",
+          "foto": "/assets/Colaboradores/Claudiane.jpg"
+        },
+        {
+          "nome": "Gilmara Soares",
+          "cargo": "Coordenadora dos J.A",
+          "foto": "/assets/Colaboradores/Gilmara.jpg"
+        }
+      ]
+    },
+    {
+      "nome": "FundMaker",
+      "pessoas": [
+        {
+          "nome": "João Lage",
+          "cargo": "Instrutor de Informática",
+          "foto": "/assets/Colaboradores/Joao.jpg"
+        },
+        {
+          "nome": "Manuela Sousa",
+          "cargo": "Instrutor de Informática",
+          "foto": "/assets/Colaboradores/Manuela.jpg"
+        },
+        {
+          "nome": "Vinícius Monteiro",
+          "cargo": "Instrutor de Informática",
+          "foto": "/assets/Colaboradores/Vinicius.jpg"
+        }
+      ]
+    },
+    {
+      "nome": "FundMaker Kids",
+      "pessoas": [
+        {
+          "nome": "Kelly Moura",
+          "cargo": "Supervisora de Informática",
+          "foto": "/assets/Colaboradores/Kelly.jpg"
+        },
+        {
+          "nome": "Karolainy Ferreira",
+          "cargo": "Instrutora de Informática",
+          "foto": "/assets/Colaboradores/Karolainy.jpg"
+        }
+      ]
+    },
+    {
+      "nome": "Auxiliares",
+      "pessoas": [
+        {
+          "nome": "Sirlene Araújo (Leninha)",
+          "cargo": "Aux. Serviços Gerais",
+          "foto": "/assets/Colaboradores/Sirlene.jpg"
+        },
+        {
+          "nome": "José Geraldo Teixeira",
+          "cargo": "Vigia",
+          "foto": "/assets/Colaboradores/JoseGeraldo.jpg"
+        }
+      ]
+    },
+    {
+      "nome": "Prestadores de Serviço",
+      "pessoas": [
+        {
+          "nome": "Oliberto Nicácio",
+          "cargo": "Mestre de Capoeira",
+          "foto": "/assets/Colaboradores/Bebeto.JPG"
+        },
+        {
+          "nome": "Brendon Vieira",
+          "cargo": "Técnico de Informática",
+          "foto": "/assets/Colaboradores/Brendon.jpg"
+        },
+        {
+          "nome": "Carlos Oliveira",
+          "cargo": "Oficineiro de Violão",
+          "foto": "/assets/Colaboradores/Carlos.jpg"
+        },
+        {
+          "nome": "Julio César Vieira",
+          "cargo": "Oficineiro de Podcast",
+          "foto": "/assets/Colaboradores/Julio.JPG"
+        }
+      ]
+    }
+  ],
+  "alemDaBola": {
+    "titulo": "Além da Bola",
+    "fotoEquipe": "/assets/Colaboradores/Equipe Alem da Bola.jpg",
+    "fotoEquipeAlt": "Foto da equipe do projeto Além da Bola",
+    "pessoas": [
+      {
+        "nome": "Daniel Procópio",
+        "cargo": "Gerente do projeto Além da Bola",
+        "foto": "/assets/Colaboradores/Daniel Procopio.jpg"
+      },
+      {
+        "nome": "Carlos Arruda(Didi)",
+        "cargo": "Auxiliar de Esportes",
+        "foto": "/assets/Colaboradores/Carlos Arruda(Didi).jpg"
+      },
+      {
+        "nome": "José Roberto (Marreco)",
+        "cargo": "Auxiliar de Esportes",
+        "foto": "/assets/Colaboradores/José Roberto (Marreco).jpg"
+      }
+    ]
+  }
+}

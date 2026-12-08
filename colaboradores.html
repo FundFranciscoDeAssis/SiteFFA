@@ -3,177 +3,41 @@ layout: base.njk
 title: "Colaboradores | Fundação Francisco de Assis"
 description: "Conheça a equipe da Fundação Francisco de Assis: administração, coordenação, instrutores, auxiliares e prestadores de serviço dos projetos."
 ---
-
+{#- Os dados desta página vêm de _data/colaboradores.json (editável pelo Admin). -#}
+{%- macro pessoas(lista) %}
+      <section class="foto-colab-coluna">
+  {%- for p in lista %}
+        <div class="foto-colab-solo">
+          <img loading="lazy" decoding="async" alt="{{ p.nome | e }}" src="{{ p.foto | e }}" class="foto-colab-foto" />
+          <h3 class="foto-colab-nome">{{ p.nome | e }}<br />{{ p.cargo | e }}</h3>
+        </div>
+  {%- endfor %}
+      </section>
+{%- endmacro %}
     <!--Foto Colaboradores-->
     <section class="todos-colab">
-      <img alt="Foto da equipe de colaboradores da Fundação" src="assets/Colaboradores/Colaboradores.jpg" />
+      <img alt="{{ colaboradores.fotoEquipeAlt | e }}" src="{{ colaboradores.fotoEquipe | e }}" />
     </section>
 
     <section class="linha-colaboradores">
-      <h2 class="linha-colaboradores-titulo">Colaboradores 2026</h2>
+      <h2 class="linha-colaboradores-titulo">{{ colaboradores.titulo | e }}</h2>
     </section>
 
     <main class="foto-colab">
-      <h2 class="setor">Administrativo</h2>
-      <!--Monica, Camila e Claudiane-->
-      <section class="foto-colab-coluna">
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="Camila Carneiro" src="assets/Colaboradores/Camila.jpg" class="foto-colab-foto" />
-          <h3 class="foto-colab-nome">Camila Carneiro<br />Administradora</h3>
-        </div>
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="Mônica Meireles" src="assets/Colaboradores/Monica.jpg" class="foto-colab-foto" />
-          <h3 class="foto-colab-nome">Mônica Meireles<br />Coordenadora NID</h3>
-        </div>
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="Claudiane Ferreira"
-            src="assets/Colaboradores/Claudiane.jpg"
-            class="foto-colab-foto"
-          />
-          <h3 class="foto-colab-nome">
-            Claudiane Ferreira<br />Coordenadora Financeira
-          </h3>
-        </div>
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="Gilmara Soares" src="assets/Colaboradores/Gilmara.jpg" class="foto-colab-foto" />
-          <h3 class="foto-colab-nome">
-            Gilmara Soares<br />Coordenadora dos J.A
-          </h3>
-        </div>
-      </section>
-
-      <h2 class="setor">FundMaker</h2>
-      <!--João, Erick e Vinícius-->
-      <section class="foto-colab-coluna">
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="João Lage" src="assets/Colaboradores/Joao.jpg" class="foto-colab-foto" />
-          <h3 class="foto-colab-nome">
-            João Lage<br />Instrutor de Informática
-          </h3>
-        </div>
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="Manuela Sousa" src="assets/Colaboradores/Manuela.jpg" class="foto-colab-foto" />
-          <h3 class="foto-colab-nome">
-            Manuela Sousa<br />Instrutor de Informática
-          </h3>
-        </div>
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="Vinícius Monteiro"
-            src="assets/Colaboradores/Vinicius.jpg"
-            class="foto-colab-foto"
-          />
-          <h3 class="foto-colab-nome">
-            Vinícius Monteiro<br />Instrutor de Informática
-          </h3>
-        </div>
-      </section>
-
-      <h2 class="setor">FundMaker Kids</h2>
-      <!--Kelly, Karol e Gilmara-->
-      <section class="foto-colab-coluna">
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="Kelly Moura" src="assets/Colaboradores/Kelly.jpg" class="foto-colab-foto" />
-          <h3 class="foto-colab-nome">
-            Kelly Moura<br />Supervisora de Informática
-          </h3>
-        </div>
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="Karolainy Ferreira"
-            src="assets/Colaboradores/Karolainy.jpg"
-            class="foto-colab-foto"
-          />
-          <h3 class="foto-colab-nome">
-            Karolainy Ferreira<br />Instrutora de Informática
-          </h3>
-        </div>
-      </section>
-
-      <h2 class="setor">Auxiliares</h2>
-      <!--Sirlene, Naiara e José Geraldo-->
-      <section class="foto-colab-coluna">
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="Sirlene Araújo (Leninha)" src="assets/Colaboradores/Sirlene.jpg" class="foto-colab-foto" />
-          <h3 class="foto-colab-nome">
-            Sirlene Araújo (Leninha)<br />Aux. Serviços Gerais
-          </h3>
-        </div>
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="José Geraldo Teixeira"
-            src="assets/Colaboradores/JoseGeraldo.jpg"
-            class="foto-colab-foto"
-          />
-          <h3 class="foto-colab-nome">José Geraldo Teixeira<br />Vigia</h3>
-        </div>
-      </section>
-
-      <h2 class="setor">Prestadores de Serviço</h2>
-      <!--Oliberto, Brendon, Carlos e Júlio-->
-      <section class="foto-colab-coluna">
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="Oliberto Nicácio" src="assets/Colaboradores/Bebeto.JPG" class="foto-colab-foto" />
-          <h3 class="foto-colab-nome">
-            Oliberto Nicácio<br />Mestre de Capoeira
-          </h3>
-        </div>
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="Brendon Vieira" src="assets/Colaboradores/Brendon.jpg" class="foto-colab-foto" />
-          <h3 class="foto-colab-nome">
-            Brendon Vieira<br />Técnico de Informática
-          </h3>
-        </div>
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="Carlos Oliveira" src="assets/Colaboradores/Carlos.jpg" class="foto-colab-foto" />
-          <h3 class="foto-colab-nome">
-            Carlos Oliveira<br />Oficineiro de Violão
-          </h3>
-        </div>
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="Julio César Vieira" src="assets/Colaboradores/Julio.JPG" class="foto-colab-foto" />
-          <h3 class="foto-colab-nome">
-            Julio César Vieira<br />Oficineiro de Podcast
-          </h3>
-        </div>
-      </section>
+{%- for s in colaboradores.setores %}
+      <h2 class="setor">{{ s.nome | e }}</h2>
+      {{- pessoas(s.pessoas) }}
+{% endfor %}
     </main>
 
     <!--Foto Colaboradores Além da Bola-->
     <section class="linha-colaboradores">
-      <h2 class="linha-colaboradores-titulo">Além da Bola</h2>
+      <h2 class="linha-colaboradores-titulo">{{ colaboradores.alemDaBola.titulo | e }}</h2>
     </section>
     <section class="todos-colab-alem">
-      <img loading="lazy" decoding="async" alt="Foto da equipe do projeto Além da Bola" src="assets/Colaboradores/Equipe Alem da Bola.jpg" />
+      <img loading="lazy" decoding="async" alt="{{ colaboradores.alemDaBola.fotoEquipeAlt | e }}" src="{{ colaboradores.alemDaBola.fotoEquipe | e }}" />
     </section>
 
     <main class="foto-colab">
-      <!--Daniel, Rodrigo e Lon-->
-      <section class="foto-colab-coluna">
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="Daniel Procópio"
-            src="assets/Colaboradores/Daniel Procopio.jpg"
-            class="foto-colab-foto"
-          />
-          <h3 class="foto-colab-nome">
-            Daniel Procópio<br />Gerente do projeto Além da Bola
-          </h3>
-        </div>
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="Carlos Arruda (Didi)"
-            src="assets/Colaboradores/Carlos Arruda(Didi).jpg"
-            class="foto-colab-foto"
-          />
-          <h3 class="foto-colab-nome">
-            Carlos Arruda(Didi)<br />Auxiliar de Esportes
-          </h3>
-        </div>
-        <div class="foto-colab-solo">
-          <img loading="lazy" decoding="async" alt="José Roberto (Marreco)"
-            src="assets/Colaboradores/José Roberto (Marreco).jpg"
-            class="foto-colab-foto"
-          />
-          <h3 class="foto-colab-nome">
-            José Roberto (Marreco)<br />Auxiliar de Esportes
-          </h3>
-        </div>
-        
-      </section>
+      {{- pessoas(colaboradores.alemDaBola.pessoas) }}
     </main>

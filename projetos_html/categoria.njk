@@ -1,0 +1,44 @@
+---
+# Gera as 6 páginas de projetos (inclusao.html, socio_cultural.html...) a partir de _data/projetos.json.
+layout: base.njk
+pagination:
+  data: projetos.categorias
+  size: 1
+  alias: cat
+  addAllPagesToCollections: true
+permalink: "projetos_html/{{ cat.pagina }}.html"
+eleventyComputed:
+  title: "{{ cat.nome }} | {{ site.name }}"
+  description: "{{ cat.descricao }}"
+---
+{%- macro foto(p, lazy) -%}
+<img {% if lazy %}loading="lazy" decoding="async" {% endif %}alt="{{ (p.fotoAlt or p.titulo) | e }}" class="projetos_separados_img" src="{{ p.foto | e }}" />
+{%- endmacro %}
+    <main class="container-projetos">
+      <div class="inicio">
+        <h1 class="titulo-principal">{{ cat.nome | e }}</h1>
+        {%- if cat.introducao %}
+        <p>{{ cat.introducao | e | replace("\n", "<br />") | safe }}</p>
+        {%- endif %}
+      </div>
+{% for p in cat.projetos %}
+      <div class="lista_projetos" id="{{ p.id }}">
+        {%- if loop.index0 % 2 == 1 %}
+        {{ foto(p, not loop.first) }}
+        {%- endif %}
+        <div class="projetos_separados">
+          <h2 class="projetos_separados_titulo">{{ p.titulo | e }}</h2>
+          <p class="projetos_separados_texto">{{ p.texto | e | replace("\n", "<br />") | safe }}</p>
+          {%- if p.contato and p.contato.telefone %}
+          <a class="projetos_separados_contato" href="https://wa.me/55{{ p.contato.telefone | replace(r/\D/g, '') }}">{{ p.contato.nome | e }}<br />{{ p.contato.telefone | e }}</a>
+          {%- endif %}
+        </div>
+        {%- if loop.index0 % 2 == 0 %}
+        {{ foto(p, not loop.first) }}
+        {%- endif %}
+      </div>
+      {%- if not loop.last or cat.linhaFinal %}
+      <div class="linha"></div>
+      {%- endif %}
+{% endfor %}
+    </main>

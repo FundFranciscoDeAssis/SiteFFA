@@ -1,0 +1,223 @@
+{
+  "categorias": [
+    {
+      "pagina": "inclusao",
+      "nome": "Inclusão Digital",
+      "descricao": "FundMaker, Maker Kids, FundLab e aulas de informática: os projetos de inclusão digital da Fundação Francisco de Assis.",
+      "introducao": "O Projeto Inclusão digital, implantado na Fundação Francisco de Assis desde o ano de 2007, tem priorizado o atendimento a crianças, adolescentes, adultos, idosos e pessoas com deficiência intelectual e múltipla. A instituição prioriza seus investimentos na ampliação, atualização e qualificação dos programas e projetos de Inclusão digital, inserindo a cultura maker, tanto para o kids como para as crianças maiores e os adolescentes.\nVale ressaltar que o Projeto Inclusão Digital é gratuito garantindo a todos os beneficiários de 05 a 90 anos a oportunidade de acesso ao uso das tecnologias da informação e comunicação.\nAtuar no campo educacional mantendo ou criando condições para o aprendizado de informática, programação e introdução à robótica, através da tecnologia maker, possibilitando o conhecimento por meio da experimentação. Utilizando os laboratórios de informática e salas maker na sede da Fundação Francisco de Assis e escolas polos. Ofertar para a comunidade santa-mariense e região os cursos básicos e avançados na área de informática, tecnologia e inovação",
+      "projetos": [
+        {
+          "id": "fundmaker",
+          "titulo": "FundMaker",
+          "nomeCard": "FundMaker",
+          "texto": "Destinado à educação infantil (5 anos) e fundamental 1 (6 a 10 anos), as oficinas maker tem uma abordagem educacional valorizando a criatividade, a experimentação e a aprendizagem prática, sendo ministrado em salas preparadas para colocar a mão na massa, utilizando blocos de montagem, massinhas, kits tecnológicos com diferentes níveis de complexidade, partindo de componentes eletrônicos até a impressora 3D, também utilizam ferramentas tecnológicas nos tablets e notebooks.",
+          "foto": "/assets/Maker.jpg",
+          "fotoAlt": "Alunos no projeto FundMaker",
+          "logo": "/assets/Logo Maker.svg"
+        },
+        {
+          "id": "makerkids",
+          "titulo": "Maker Kids",
+          "nomeCard": "Maker Kids",
+          "texto": "O MakerKids oferta aos alunos do 2º período da Educação Infantil, 1º e 2º ano do Ensino Fundamental atividades utilizando tecnologia, materiais recicláveis, blocos de montagem, massinha de modelar, tintas, papéis e muito mais. É um espaço de inovação e tecnologia em união com a alfabetização dos anos iniciais, com a intenção de proporcionar experiências de aprendizagem que ajudem as crianças a despertar seus potenciais criativos. É um ambiente personalizado, que visa aliar tecnologia e alfabetização de maneira leve, divertida, lúdica e interativa.",
+          "foto": "/assets/FundMaker Kids.jpg",
+          "fotoAlt": "Crianças no projeto Maker Kids",
+          "logo": "/assets/Logo Maker Kids.png"
+        },
+        {
+          "id": "fundlab",
+          "titulo": "FundLab",
+          "nomeCard": "FundLab",
+          "texto": "O Projeto FUNDLab tem o intuito de qualificar os adolescentes e jovens, para o mercado de TI e para a indústria 4.0, e assim, promover um aumento da empregabilidade e do valor do trabalhador no mercado de trabalho, diminuindo a falta de capacitação profissional na cidade. E assim, possibilitar um futuro melhor para nossos jovens da cidade e região.",
+          "foto": "/assets/FundLab.jpg",
+          "fotoAlt": "Laboratório do FundLab",
+          "logo": "/assets/Logo FUNDlab.svg"
+        },
+        {
+          "id": "informatica",
+          "titulo": "Informática",
+          "nomeCard": "Informática",
+          "texto": "As aulas de informática dão oportunidade às crianças, adolecentes, adultos e idosos de interagirem com o computador de forma prazerosa e dinâmica. Através de atividades realizadas no Laboratório de Informática, tem como objetivo o ensino dos aplicativos básicos como Word, Excel, PowerPoint e Internet.",
+          "foto": "/assets/Inf. Comunidade.jpg",
+          "fotoAlt": "Aula de informática",
+          "logo": "/assets/Logo FUNDlab.svg"
+        }
+      ]
+    },
+    {
+      "pagina": "socio_cultural",
+      "nome": "Socio-Cultural/Ambiental",
+      "descricao": "Capoeira, Voz e Violão, Neste Chão, Reciclart e Colorindo a Cidade: projetos culturais e ambientais da Fundação Francisco de Assis.",
+      "introducao": "Os projetos Socioculturais/Ambientais priorizam a oferta de atividades ligada à música, através das oficinas de percussão, musicalização, danças e construção de instrumentos musicais, a partir da utilização de material reciclado. Insere as crianças e os adolescentes no mundo das artes e da cultura, ampliando suas oportunidades de inserção social, com a participação em ações que aumentam suas habilidades individuais e coletivas, inclusive com atividades focadas na cidadania, solidariedade e respeito à diversidade.\nA meta é atuar no campo cultural/ambiental, promovendo ou criando condições para a realização de eventos artísticos e culturais.",
+      "projetos": [
+        {
+          "id": "capoeira",
+          "titulo": "Capoeira",
+          "nomeCard": "Capoeira",
+          "texto": "Grupo de Capoeira, ministrada pelo mestre Bebeto, trabalhando o resgate cultural a capoeira é uma arte marcial brasileira que combina elementos de luta, dança, acrobacias, música e cultura. Originária do Brasil, a capoeira tem suas raízes nas tradições africanas trazidas pelos escravos durante o período colonial. Desenvolveu-se principalmente entre os séculos XVI e XIX, quando os africanos escravizados no Brasil encontraram maneiras de preservar suas tradições culturais e resistir à opressão.",
+          "foto": "/assets/Capoeira.jpeg",
+          "fotoAlt": "Roda de capoeira",
+          "logo": "/assets/Logo Capoeira.png"
+        },
+        {
+          "id": "vozeviolao",
+          "titulo": "Voz e Violão",
+          "nomeCard": "Voz e Violao",
+          "texto": "As aulas de violão despertam nos alunos o interesse pela diversidade de ritmos presentes na música popular, especialmente na brasileira, e desenvolvem a habilidade de tocar diferentes gêneros musicais. Os alunos aprendem tanto o estilo popular, utilizando cifras e tablaturas, quanto o erudito, por meio da leitura de partituras.",
+          "foto": "/assets/Violão.jpeg",
+          "fotoAlt": "Aula de violão do projeto Voz e Violão",
+          "logo": "/assets/Logo Maker.svg"
+        },
+        {
+          "id": "nestechao",
+          "titulo": "Neste Chão",
+          "nomeCard": "NesteChão",
+          "texto": "O Grupo Nestechão, liderado pelo Mestre Bebeto, dedica-se ao resgate de músicas raízes através de batuques e danças de roda. Além disso, realiza encontros itinerantes em cidades vizinhas durante festas religiosas e eventos culturais na região. Com mais de 16 anos de atuação, o grupo desempenha um papel crucial na vida dos idosos, promovendo melhorias no equilíbrio e estimulando a memória.",
+          "foto": "/assets/NesteChão.jpeg",
+          "fotoAlt": "Projeto Neste Chão",
+          "logo": "/assets/Logo Fund Branca.png"
+        },
+        {
+          "id": "reciclart",
+          "titulo": "Reciclart",
+          "nomeCard": "Reciclart",
+          "texto": "O Projeto Reciclart oferece oficinas terapêuticas de convivência para crianças e adolescentes, utilizando a arte como meio de promover a reciclagem e contribuir para a preservação ambiental.",
+          "foto": "/assets/Reciclart.jpeg",
+          "fotoAlt": "Oficina do projeto Reciclart",
+          "logo": "/assets/Logo Maker.svg"
+        },
+        {
+          "id": "colorindoacidade",
+          "titulo": "Colorindo a Cidade",
+          "nomeCard": "Colorindo a Cidade",
+          "texto": "O Projeto Colorindo Nossa Cidade envolve a distribuição de mudas por toda a cidade, além do plantio de orquídeas ao longo da orla do Rio Girau e nas áreas próximas à Fundação. Em 2016, destacou-se o plantio da crotalária.",
+          "foto": "/assets/ColorindoCidade.jpg",
+          "fotoAlt": "Projeto Colorindo a Cidade",
+          "logo": "/assets/Logo FUNDlab.svg"
+        }
+      ]
+    },
+    {
+      "pagina": "socio_recreativo",
+      "nome": "Socio-Recreativos",
+      "descricao": "Além da Bola e Colônia de Férias: projetos de esporte e lazer da Fundação Francisco de Assis.",
+      "introducao": "Para realizar a missão de promover ações pelos direitos das crianças e adolescentes, a Fundação Francisco de Assis também faz parte da rede sócio-assistencial do Município de Santa Maria de Itabira-MG.\nAssim surge o Projeto Além da Bola, onde defendemos a temática: Educando pelo esporte e para o esporte, o Projeto Colônia de Férias surge como uma alternativa para tirar as crianças das telas que se intensificam no período de férias trazendo muitas atividades recreativas, e que estimulam a criatividade, consolidados junto aos projetos sociorecreativos.",
+      "projetos": [
+        {
+          "id": "alemdabola",
+          "titulo": "Além da Bola",
+          "nomeCard": "Além da Bola",
+          "texto": "O Projeto Escolinha de Futebol, com 40 anos de história e financiado pela Família Bretas, foi incorporado às finalidades da Fundação e renomeado como Projeto \"Além da Bola\". Este projeto, que defende a temática \"Educando pelo esporte e para o esporte\", visa proporcionar às crianças e adolescentes de Santa Maria de Itabira e região a prática do futebol de forma lúdica, promovendo também o desenvolvimento físico, técnico, tático e emocional.",
+          "foto": "/assets/AlemdaBola.jpg",
+          "fotoAlt": "Treino do projeto Além da Bola",
+          "logo": "/assets/Logo AlemdaBola.png"
+        },
+        {
+          "id": "coloniadeferias",
+          "titulo": "Colônia de férias",
+          "nomeCard": "Colônia de Férias",
+          "texto": "O Projeto Colônia de Férias surgiu como uma alternativa para afastar as crianças das telas durante o período de férias. Oferece uma variedade de atividades recreativas que estimulam a criatividade, consolidando-se junto aos projetos sociorecreativos da Fundação Francisco de Assis.",
+          "foto": "/assets/Colonia de Ferias.jpeg",
+          "fotoAlt": "Crianças na Colônia de Férias",
+          "logo": "/assets/Logo Colonia de ferias.png"
+        }
+      ]
+    },
+    {
+      "pagina": "socio_educacional",
+      "nome": "Socio-Educacional",
+      "descricao": "Iniciação ao Mercado de Trabalho, Jovem Aprendiz e Capacitação Profissional: projetos socioeducacionais da Fundação Francisco de Assis.",
+      "introducao": "Como construir um espaço inclusivo, democrático, participativo e inovador? Este é o programa sócio-educacional da Fundação Francisco de Assis que tem como foco fortalecer a rede de apoio sócio-assistencial do município, oferecendo um espaço de convivência com foco na pesquisa, tecnologia da informação, superação de desafios, fortalecimento das instituições sociais e educacionais com a oferta de inúmeros projetos e ações com ênfase a inclusão social e educacional. Diante a um diagnóstico social e educacional, em 2007 que retratou um quadro alarmante envolvendo as crianças, adolescentes e jovens quanto a evasão escolar, baixo índice de desempenho da Educação Básica, violência, drogadição, famílias vulneráveis, rede de proteção com uma visão “assistencialista”, falta de expectativa dos jovens que com o processo de Municipalização deixaram suas comunidades para concluir o Ensino Fundamental séries finais e Ensino Médio nas Escolas polos no Centro da cidade.",
+      "projetos": [
+        {
+          "id": "iniciacaoaomercadodetrabalho",
+          "titulo": "Iniciação ao Mercado de trabalho",
+          "nomeCard": "Iniciação ao Mercado de Trabalho",
+          "texto": "O Projeto \"Iniciação ao Mercado de Trabalho\" envolve adolescentes das escolas estaduais de Santa Maria de Itabira - MG, oferecendo-lhes a oportunidade de conhecer todos os setores da Fundação Francisco de Assis (administrativo, financeiro, pessoal, socio-cultural, socioeducacional e informática). Esse projeto proporciona um primeiro contato com o mundo do trabalho, permitindo que os participantes adquiram estratégias básicas para sua futura inserção no mercado de trabalho.",
+          "foto": "/assets/IMT.png",
+          "fotoAlt": "Iniciação ao Mercado de Trabalho",
+          "logo": "/assets/logo Voluntários.png"
+        },
+        {
+          "id": "jovemaprendiz",
+          "titulo": "Jovem Aprendiz",
+          "nomeCard": "Jovem Aprendiz",
+          "texto": "O Programa Jovem Aprendiz, implementado na Fundação Francisco de Assis no 2º semestre de 2016, é aprovado e registrado no CNAP – Cadastro Nacional de Aprendizagem Profissional, expedido pela Secretaria de Políticas Públicas de Emprego (SPPE) do Ministério do Trabalho. O programa oferece a jovens de 14 a 24 anos a oportunidade de participar de um curso de iniciação e formação para o mercado de trabalho.",
+          "foto": "/assets/JovensAprendizes.jpg",
+          "fotoAlt": "Turma do programa Jovem Aprendiz",
+          "logo": "/assets/Logo Jovem Aprendiz.png"
+        },
+        {
+          "id": "capacitacaoprofissional",
+          "titulo": "Capacitação Profissional",
+          "nomeCard": "Capacitação Profissional",
+          "texto": "Em parceria com o SENAC de Itabira, realizamos o programa SENAC + aqui na Fundação Francisco de Assis. Oferecemos cursos rápidos e práticos, com o objetivo de proporcionar capacitação profissional gratuita e de qualidade para todos.",
+          "foto": "/assets/Curso Senac.jpeg",
+          "fotoAlt": "Turma de capacitação profissional com o Senac",
+          "logo": "/assets/Logo Senac.png"
+        }
+      ]
+    },
+    {
+      "pagina": "geracao",
+      "nome": "Geração Cidadã",
+      "descricao": "Podcast Criativo e Mulheres Ativas: projetos do Geração Cidadã da Fundação Francisco de Assis.",
+      "introducao": "O Projeto GerAÇÃO Cidadã é um projeto âncora da Fundação Francisco de Assis, agregado aos projetos sócio-assistenciais que visa ampliar serviços e oferta de oficinas terapêuticas de convivência gratuitos às famílias em situações de vulnerabilidade social através do fortalecimento e assessoramento às instituições, quanto a formação de lideranças, captação de recursos, aplicação e prestação de contas visando garantir maior integração e mobilização das instituições e associações na defesa e garantia de direitos.",
+      "projetos": [
+        {
+          "id": "podcast",
+          "titulo": "Podcast Criativo",
+          "nomeCard": "Podcast Criativo",
+          "texto": "O projeto Podcast Criativo é uma iniciativa do Fundlab, oferecendo oficinas para Jovens Aprendizes. Durante essas oficinas, os participantes aprendem a criar roteiros, desenvolver artes de divulgação, e dominam a parte técnica, incluindo a construção de cenários e análise de resultados. O objetivo é oferecer oportunidades de aprendizado e desenvolvimento de habilidades em diversas áreas, criar um ambiente inclusivo e acolhedor que encoraje a participação de todos, fomentar a criatividade e a troca de ideias entre os participantes, além de aprimorar a escrita, a comunicação, o senso de organização e o trabalho em equipe.",
+          "foto": "/assets/podcast3.jpeg",
+          "fotoAlt": "Gravação do Podcast Criativo",
+          "logo": "/assets/Logo Maker.svg"
+        },
+        {
+          "id": "mulheresativas",
+          "titulo": "Mulheres Ativas",
+          "nomeCard": "Mulheres Ativas",
+          "texto": "Em 2018, foi criado o Projeto Mulheres Ativas, no qual mulheres participantes do curso de Patchwork, realizado em parceria com o SENAR-MG, formaram um grupo de convivência. Através da arte de costurar e bordar, elas oferecem solidariedade a instituições de Santa Maria de Itabira-MG e região. Esse projeto busca promover ações transformadoras na vida das pessoas e criar soluções criativas para geração de trabalho, renda e sustentabilidade.",
+          "foto": "/assets/mulheresAtivas.jpeg",
+          "fotoAlt": "Participantes do projeto Mulheres Ativas",
+          "logo": "/assets/Logo Maker.svg"
+        }
+      ]
+    },
+    {
+      "pagina": "cessao_de_espaco",
+      "nome": "Cessão de Espaço",
+      "descricao": "Além do Tatame e Ballance Academia de Dança: projetos parceiros que funcionam no espaço da Fundação Francisco de Assis.",
+      "introducao": "",
+      "linhaFinal": true,
+      "projetos": [
+        {
+          "id": "alemdotatame",
+          "titulo": "Além do Tatame",
+          "nomeCard": "Além do Tatame",
+          "texto": "Projeto de Jiu-jítsu, dedicado tanto a crianças quanto a adultos, profundamente comprometido com os princípios das artes marciais. Com foco principal em promover a disciplina não apenas dentro do tatame, mas também fora dele, visando formar não apenas atletas habilidosos, mas também cidadãos exemplares.\nPara mais informações, entre em contato:",
+          "foto": "/assets/Alemdotatame.jpeg",
+          "fotoAlt": "Aula do projeto Além do Tatame",
+          "logo": "/assets/Logo Alem do Tatame.png",
+          "contato": {
+            "nome": "Rodrigo Melo",
+            "telefone": "(31)98788-2341"
+          }
+        },
+        {
+          "id": "ballet",
+          "titulo": "Ballance Academia de Dança",
+          "nomeCard": "Ballet",
+          "texto": "Projeto “ Ballet clássico “ em Santa Maria!!\nEstamos há quase uma década atuando com esta atividade na Fundaçao Francisco de Assis, consolidando a arte da dança como um fundamento indispensável para o desenvolvimento de crianças e jovens.\nO Ballet Clássico, quando bem trabalhado, possui inúmeros benefícios: Corporal - postura, flexibilidade, controle de peso, força, desenvolvimento muscular, percepção de si e do outro Emocional - atividade terapêutica, controle de ansiedade, depressão, timidez, bem estar Social - interatividade, trabalho em equipe, relações interpessoais, demonstrações públicas de arte e movimento Cognitivo - coordenação motora fina, criatividade, segurança, atenção, entre outros\nPara mais informações, entre em contato:",
+          "foto": "/assets/Ballet.jpeg",
+          "fotoAlt": "Aula de ballet da Ballance Academia de Dança",
+          "logo": "/assets/Logo Ballance.png",
+          "contato": {
+            "nome": "Lucianny Renata",
+            "telefone": "(31)98588-6844"
+          }
+        }
+      ]
+    }
+  ]
+}

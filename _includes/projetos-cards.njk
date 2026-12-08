@@ -1,0 +1,22 @@
+{#- Cards dos projetos na página inicial. Os dados vêm de _data/projetos.json (editável pelo Admin). -#}
+<section class="ProjetosFFA">
+{%- for cat in projetos.categorias %}
+      <h2 class="subtitulo_projetos">{{ cat.nome | e }}</h2>
+      <div class="container">
+  {%- for p in cat.projetos %}
+        <div class="card">
+          <img {% if not (loop.first and cat === projetos.categorias[0]) %}loading="lazy" decoding="async" {% endif %}class="background" src="{{ p.foto | e }}" alt="" />
+          <div class="card-content">
+            {%- if p.logo %}
+            <div class="profile-image">
+              <img loading="lazy" decoding="async" src="{{ p.logo | e }}" alt="" class="lucide lucide-gamepad-2 logoimg" />
+            </div>
+            {%- endif %}
+            <a class="title-link" href="/projetos_html/{{ cat.pagina }}.html#{{ p.id }}">{{ (p.nomeCard or p.titulo) | e }}</a>
+          </div>
+          <div class="backdrop"></div>
+        </div>
+  {%- endfor %}
+      </div>
+{%- endfor %}
+    </section>
