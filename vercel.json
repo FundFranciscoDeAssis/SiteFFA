@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    { "source": "/calendario/admin", "destination": "/calendario/admin.html" },
+    { "source": "/calendario/tv/:token", "destination": "/calendario/tv.html" }
+  ],
+  "headers": [
+    {
+      "source": "/calendario/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
+}

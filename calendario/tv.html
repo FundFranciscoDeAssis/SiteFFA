@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Calendário · Fundação Francisco de Assis</title>
+<link rel="icon" href="/img/logodouradafund.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#08273A; --red:#EE3137;
+    --ink:#1f2937; --gray:#6b7280; --gray2:#9ca3af; --line:#e5e7eb; --bg:#f3f4f6; --bg2:#f9fafb;
+    --r:8px; --card:rgba(255,255,255,.82);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#000;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+  body.idle, body.idle *{cursor:none!important}
+
+  /* Palco fixo 1920x1080, escalado para qualquer tela */
+  #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;
+    background:var(--navy) url("/img/FachadaFFA.png") center/cover}
+  #stage:before{content:"";position:absolute;inset:0;background:rgba(8,39,58,.78)}
+  .panel{position:absolute;inset:28px;background:#fff;border-radius:14px;overflow:hidden;
+    display:grid;grid-template-rows:118px 1fr;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .panel.com-avisos{grid-template-rows:118px 1fr 58px}
+
+  /* ---------- Cabeçalho ---------- */
+  header{display:flex;align-items:center;gap:22px;padding:0 40px;border-bottom:1px solid var(--line)}
+  .clock{font-size:54px;font-weight:700;color:var(--navy);letter-spacing:-1px;font-variant-numeric:tabular-nums;padding-right:28px;border-right:1px solid var(--line);line-height:1}
+  .when small{display:block;font-size:13px;font-weight:600;letter-spacing:1px;color:var(--gray2);text-transform:uppercase}
+  .when .d{font-size:19px;color:var(--ink)}
+  .offline{display:none;font-size:14px;font-weight:600;color:#b45309;background:#fef3c7;border-radius:6px;padding:6px 12px}
+  .offline.on{display:block}
+  .legend{margin-left:auto;display:flex;gap:22px;font-size:16px;color:var(--gray);white-space:nowrap;overflow:hidden;max-width:900px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}
+  .tabs{margin-left:40px;display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;flex-shrink:0}
+  .tab{position:relative;padding:12px 34px;font-size:19px;font-weight:600;color:var(--gray);background:#fff}
+  .tab+.tab{border-left:1px solid var(--line)}
+  .tab.on{color:var(--navy);background:var(--bg2)}
+  .tab .prog{position:absolute;left:0;bottom:0;height:3px;background:var(--red);width:0}
+  .tab.on .prog{animation:prog var(--dur) linear forwards}
+  @keyframes prog{to{width:100%}}
+
+  /* ---------- Corpo ---------- */
+  .content{position:relative;background:var(--bg);padding:28px 32px;overflow:hidden;min-height:0}
+  .content:before{content:"";position:absolute;left:50%;top:54%;width:760px;height:760px;transform:translate(-50%,-50%);
+    background:url("/img/LogoFund.svg") center/contain no-repeat;opacity:.09;pointer-events:none}
+  .vtitle{display:flex;align-items:baseline;gap:16px;margin-bottom:20px}
+  .vtitle h2{font-size:36px;font-weight:700;letter-spacing:-.5px}
+  .vtitle span{font-size:20px;color:var(--gray)}
+  .view{position:absolute;inset:96px 32px 28px 32px;opacity:0;transition:opacity .7s ease;pointer-events:none}
+  .view.on{opacity:1}
+
+  /* --- Dia --- */
+  .day{display:grid;grid-template-columns:1fr 520px;gap:24px;height:100%}
+  .tlwrap{display:flex;flex-direction:column;gap:12px;min-height:0}
+  .allday{display:flex;gap:10px;flex-wrap:wrap}
+  .allday .lb{font-size:15px;font-weight:600;color:var(--gray);align-self:center;margin-right:4px}
+  .allday .ad{font-size:18px;font-weight:600;padding:8px 14px;border-left:5px solid;border-radius:6px}
+  .timeline{position:relative;flex:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .hr{position:absolute;left:76px;right:0;height:1px;background:var(--line)}
+  .hr b{position:absolute;left:-58px;top:-11px;font-size:16px;font-weight:500;color:var(--gray2)}
+  .ev{position:absolute;padding:6px 14px;border-left:5px solid;border-radius:6px;overflow:hidden}
+  .ev .t{font-size:15px;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ev .n{font-size:21px;font-weight:600;line-height:1.25}
+  .ev.short{display:flex;gap:10px;align-items:baseline;padding-top:3px}
+  .ev.short .n{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ev.past{opacity:.55}
+  .now{position:absolute;left:70px;right:0;height:2px;background:var(--red);z-index:5}
+  .now:before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+  .empty-day{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--gray2)}
+  .spot{display:flex;flex-direction:column;gap:18px;min-height:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px}
+  .card .lbl{font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gray)}
+  .card.agora{border-top:4px solid var(--red)}
+  .card.agora .lbl{color:var(--red)}
+  .card h4{font-size:32px;font-weight:700;margin:10px 0 8px;line-height:1.2;letter-spacing:-.3px}
+  .card.prox h4{font-size:26px}
+  .card h4.none{font-size:22px;font-weight:500;color:var(--gray2)}
+  .card .mt{font-size:19px;color:var(--gray)}
+  .card .plus{font-size:16px;color:var(--gray);margin-top:8px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:auto}
+  .stats .card{padding:20px 24px}
+  .stats b{display:block;font-size:44px;font-weight:700;color:var(--navy);line-height:1.1}
+  .stats span{font-size:16px;color:var(--gray)}
+
+  /* --- Semana --- */
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;height:100%}
+  .wcol{background:var(--card);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden;min-width:0}
+  .wcol .wh{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px}
+  .wcol .wd{font-size:16px;font-weight:600;text-transform:uppercase;color:var(--gray)}
+  .wcol .wn{font-size:34px;font-weight:700}
+  .wcol.today{border-color:var(--red);box-shadow:inset 0 4px 0 var(--red)}
+  .wcol.today .wd,.wcol.today .wn{color:var(--red)}
+  .wcol.past{opacity:.5}
+  .wcol .wl{padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+  .wev{padding:9px 12px;border-left:4px solid;border-radius:6px}
+  .wev .t{font-size:14px;color:var(--gray)}
+  .wev .n{font-size:18px;font-weight:600;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+  .wempty,.wmore{font-size:16px;color:var(--gray2);padding:4px}
+
+  /* --- Mês --- */
+  .month{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:100%}
+  .mh{font-size:15px;font-weight:600;text-transform:uppercase;color:var(--gray);padding-left:4px;align-self:center}
+  .mc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;display:flex;flex-direction:column;gap:4px;overflow:hidden;min-width:0}
+  .mc.out{background:transparent;border-style:dashed}
+  .mc.out .d{color:var(--gray2)}
+  .mc .d{font-size:20px;font-weight:700}
+  .mc.today{border:2px solid var(--red)}
+  .mc.today .d{color:#fff;background:var(--red);width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:18px}
+  .chip{font-size:14px;line-height:1.35;padding:2px 7px;border-left:3px solid;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .more{font-size:13px;color:var(--gray)}
+
+  /* ---------- Avisos ---------- */
+  footer{display:none;align-items:center;overflow:hidden;border-top:1px solid var(--line);background:var(--bg2)}
+  .com-avisos footer{display:flex}
+  footer .tag{background:var(--red);color:#fff;height:100%;display:flex;align-items:center;padding:0 28px;font-weight:700;font-size:17px;letter-spacing:1px;text-transform:uppercase;flex-shrink:0;z-index:2}
+  footer .track{white-space:nowrap;font-size:21px;font-weight:500;animation:ticker var(--tk,40s) linear infinite;padding-left:100%}
+  footer .track span{margin-right:70px}
+  footer .track span:before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);margin-right:16px;vertical-align:4px}
+  footer .track span.urg{color:var(--red);font-weight:700}
+  @keyframes ticker{to{transform:translateX(-100%)}}
+
+  /* ---------- Mensagens (link inválido, não conectado, carregando) ---------- */
+  #msg{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center}
+  #msg.on{display:flex}
+  #msg .box{background:#fff;border-radius:14px;padding:50px 60px;max-width:900px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  #msg img{width:110px;margin-bottom:20px}
+  #msg h2{font-size:36px;color:var(--navy);margin-bottom:12px}
+  #msg p{font-size:22px;color:var(--gray);line-height:1.5}
+
+  /* ---------- Controles (somem com o mouse parado) ---------- */
+  #ctrl{position:fixed;right:16px;bottom:16px;z-index:999;display:flex;gap:4px;padding:6px;border-radius:8px;background:rgba(255,255,255,.96);
+    font:13px Inter,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.3);transition:opacity .4s}
+  body.idle #ctrl{opacity:0;pointer-events:none}
+  #ctrl button{font:inherit;font-weight:500;border:1px solid var(--line);border-radius:5px;padding:6px 11px;background:#fff;color:var(--navy);cursor:pointer}
+  #ctrl button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  #ctrl .sep{width:1px;background:var(--line);margin:2px 4px}
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div class="panel" id="panel">
+    <header>
+      <div class="clock" id="clock">--:--</div>
+      <div class="when"><small>Hoje</small><div class="d" id="today"></div></div>
+      <div class="offline" id="offline"></div>
+      <div class="legend" id="legend"></div>
+      <div class="tabs" id="tabs">
+        <div class="tab">Dia<div class="prog"></div></div>
+        <div class="tab">Semana<div class="prog"></div></div>
+        <div class="tab">Mês<div class="prog"></div></div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="vtitle"><h2 id="vTitle"></h2><span id="vSub"></span></div>
+
+      <section class="view" id="v0"><div class="day">
+        <div class="tlwrap"><div class="allday" id="allday"></div><div class="timeline" id="timeline"></div></div>
+        <div class="spot">
+          <div class="card agora"><div class="lbl">● Agora</div><div id="nowBox"></div></div>
+          <div class="card prox"><div class="lbl">A seguir</div><div id="nextBox"></div></div>
+          <div class="stats">
+            <div class="card"><b id="stDay">0</b><span>atividades hoje</span></div>
+            <div class="card"><b id="stWeek">0</b><span>nesta semana</span></div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="view" id="v1"><div class="week" id="week"></div></section>
+      <section class="view" id="v2"><div class="month" id="month"></div></section>
+    </div>
+
+    <footer><div class="tag">Avisos</div><div class="track" id="track"></div></footer>
+  </div>
+
+  <div id="msg"><div class="box"><img src="/img/LogoFund.svg" alt=""><h2 id="msgT">Carregando…</h2><p id="msgP"></p></div></div>
+</div>
+
+<div id="ctrl">
+  <button data-v="0">Dia</button><button data-v="1">Semana</button><button data-v="2">Mês</button>
+  <div class="sep"></div>
+  <button id="bPause">Pausar</button>
+  <button id="bFull">⛶ Tela cheia</button>
+</div>
+
+<script>
+"use strict";
+/* ================= Configuração ================= */
+const DUR = [15000, 12000, 12000];   // tempo de cada tela (Dia, Semana, Mês)
+const REFRESH_MS = 5 * 60 * 1000;    // busca novos eventos a cada 5 minutos
+const TOKEN = decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "");
+
+/* ================= Utilidades de data ================= */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad = (n) => String(n).padStart(2, "0");
+const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const dayStart = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const monday = (d) => addDays(dayStart(d), -((d.getDay() + 6) % 7));
+const hm = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const sameDay = (a, b) => ymd(a) === ymd(b);
+const MONTHS = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const WDAYS = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const WD3 = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const parseDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) ? new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) : new Date(s);
+
+function tint(hex) { // cor clara de fundo a partir da cor da agenda
+  const n = parseInt((hex || "#08273A").slice(1), 16);
+  const mix = (c) => Math.round(c + (255 - c) * 0.87);
+  return `rgb(${mix(n >> 16 & 255)},${mix(n >> 8 & 255)},${mix(n & 255)})`;
+}
+const sty = (e) => `border-color:${e.color};background:${tint(e.color)}`;
+
+function gridRange(today) {
+  const first = new Date(today.getFullYear(), today.getMonth(), 1);
+  const last = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+  return { from: monday(first), to: addDays(monday(last), 7) };
+}
+
+/* ================= Estado ================= */
+let DATA = null;      // { calendars, events, avisos, avisosOn }
+let EVENTS = [];      // eventos com datas já convertidas
+let loadedRange = "";
+let lastOk = null;
+
+function eventsOn(day) {
+  const ds = dayStart(day), de = addDays(ds, 1);
+  return EVENTS.filter((e) => e.s < de && (e.e > ds || (+e.e === +e.s && e.s >= ds)))
+    .sort((a, b) => (b.allDay - a.allDay) || (a.s - b.s));
+}
+
+/* ================= Carregamento ================= */
+async function load() {
+  const today = new Date();
+  const { from, to } = gridRange(today);
+  try {
+    const r = await fetch(`/api/calendario/tv?token=${encodeURIComponent(TOKEN)}&from=${ymd(from)}&to=${ymd(to)}`, { cache: "no-store" });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 403) return showMsg("Link inválido", "Este link da TV foi trocado ou não existe.<br>Abra o link atual, que aparece na página de Administração do calendário.");
+    if (!r.ok) throw new Error(j.error || r.status);
+    if (j.status === "not_connected") return showMsg("Calendário não conectado", "Conecte a conta Google da Fundação na página de Administração do calendário.");
+
+    const colors = Object.fromEntries(j.calendars.map((c) => [c.id, c]));
+    EVENTS = j.events.map((e) => ({
+      ...e, s: parseDate(e.start), e: parseDate(e.end || e.start),
+      color: colors[e.cal]?.color || "#08273A", calName: colors[e.cal]?.name || "",
+    }));
+    DATA = j;
+    loadedRange = ymd(from);
+    lastOk = new Date();
+    $("offline").classList.remove("on");
+    hideMsg();
+    renderAll();
+  } catch (err) {
+    console.error(err);
+    if (!DATA) return showMsg("Sem conexão", "Não foi possível carregar o calendário. Tentando novamente…");
+    $("offline").textContent = `Sem conexão · dados de ${hm(lastOk)}`;
+    $("offline").classList.add("on");
+  }
+}
+
+function showMsg(t, p) { $("msgT").textContent = t; $("msgP").innerHTML = p; $("msg").classList.add("on"); }
+function hideMsg() { $("msg").classList.remove("on"); }
+
+/* ================= Renderização ================= */
+function renderAll() {
+  if (!DATA) return;
+  const now = new Date();
+  $("today").textContent = `${WDAYS[now.getDay()]}, ${now.getDate()} de ${MONTHS[now.getMonth()]} de ${now.getFullYear()}`;
+  $("legend").innerHTML = DATA.calendars.map((c) => `<span><i style="background:${esc(c.color)}"></i>${esc(c.name)}</span>`).join("");
+  renderAvisos();
+  renderDay(now);
+  renderWeek(now);
+  renderMonth(now);
+  setTitles(now);
+}
+
+function renderAvisos() {
+  const on = DATA.avisosOn && DATA.avisos.length > 0;
+  $("panel").classList.toggle("com-avisos", on);
+  if (!on) return;
+  const html = DATA.avisos.map((t) => `<span class="${/^(!|❗|urgente)/i.test(t) ? "urg" : ""}">${esc(t)}</span>`).join("");
+  if ($("track").innerHTML !== html) {
+    $("track").innerHTML = html;
+    const chars = DATA.avisos.join("").length;
+    $("track").style.setProperty("--tk", Math.max(25, Math.round(chars * 0.28)) + "s");
+  }
+}
+
+function layoutColumns(list) { // eventos sobrepostos lado a lado
+  const items = list.map((e) => ({ e, col: 0, cols: 1 }));
+  let cluster = [], clusterEnd = 0;
+  const flush = () => {
+    const ends = [];
+    for (const it of cluster) {
+      let c = ends.findIndex((t) => t <= it.e.s);
+      if (c < 0) { c = ends.length; ends.push(0); }
+      ends[c] = +it.e.e; it.col = c;
+    }
+    for (const it of cluster) it.cols = ends.length;
+    cluster = [];
+  };
+  for (const it of items) {
+    if (cluster.length && it.e.s >= clusterEnd) flush();
+    cluster.push(it);
+    clusterEnd = Math.max(cluster.length > 1 ? clusterEnd : 0, +it.e.e);
+  }
+  flush();
+  return items;
+}
+
+function renderDay(now) {
+  const evs = eventsOn(now);
+  const allDay = evs.filter((e) => e.allDay);
+  const ds = dayStart(now), de = addDays(ds, 1);
+  const timed = evs.filter((e) => !e.allDay).map((e) => ({ ...e, s: e.s < ds ? ds : e.s, e: e.e > de ? de : e.e }));
+
+  $("allday").innerHTML = allDay.length
+    ? `<span class="lb">Dia todo</span>` + allDay.map((e) => `<div class="ad" style="${sty(e)}">${esc(e.title)}</div>`).join("")
+    : "";
+
+  // Faixa de horário: 07h–19h, aumentando se houver evento fora disso
+  let H0 = 7, H1 = 19;
+  for (const e of timed) {
+    H0 = Math.min(H0, e.s.getHours());
+    H1 = Math.max(H1, e.e.getHours() + (e.e.getMinutes() ? 1 : 0) + (sameDay(e.e, ds) ? 0 : 24));
+  }
+  H1 = Math.min(H1, 24);
+
+  const tl = $("timeline");
+  const top0 = 22, ph = (tl.clientHeight - top0 * 2) / (H1 - H0);
+  const y = (d) => top0 + ((d - ds) / 36e5 - H0) * ph;
+  let h = "";
+  for (let i = H0; i <= H1; i++) h += `<div class="hr" style="top:${top0 + (i - H0) * ph}px"><b>${pad(i % 24)}:00</b></div>`;
+  const W = tl.clientWidth - 86 - 18;
+  for (const it of layoutColumns(timed)) {
+    const e = it.e, top = y(e.s) + 2, ht = Math.max(26, y(e.e) - y(e.s) - 4);
+    const left = 86 + (W / it.cols) * it.col, width = W / it.cols - (it.cols > 1 ? 8 : 0);
+    const short = ht < 56;
+    h += `<div class="ev ${short ? "short" : ""} ${e.e <= now ? "past" : ""}" style="top:${top}px;height:${ht}px;left:${left}px;width:${width}px;${sty(e)}">
+      <div class="t">${hm(e.s)} – ${hm(e.e)}${e.location ? " · " + esc(e.location) : ""}</div><div class="n">${esc(e.title)}</div></div>`;
+  }
+  const nowH = (now - ds) / 36e5;
+  if (nowH >= H0 && nowH <= H1) h += `<div class="now" style="top:${y(now)}px"></div>`;
+  if (!evs.length) h += `<div class="empty-day">Nenhuma atividade marcada para hoje</div>`;
+  tl.innerHTML = h;
+
+  // Agora / A seguir
+  const cur = EVENTS.filter((e) => !e.allDay && e.s <= now && e.e > now).sort((a, b) => a.s - b.s);
+  $("nowBox").innerHTML = cur.length
+    ? `<h4>${esc(cur[0].title)}</h4><div class="mt">${hm(cur[0].s)} às ${hm(cur[0].e)}${cur[0].location ? " · " + esc(cur[0].location) : ""}</div>` +
+      (cur.length > 1 ? `<div class="plus">e mais ${cur.length - 1} ${cur.length > 2 ? "atividades" : "atividade"} agora</div>` : "")
+    : `<h4 class="none">Nenhuma atividade neste momento</h4>`;
+
+  const nx = EVENTS.filter((e) => !e.allDay && e.s > now).sort((a, b) => a.s - b.s)[0];
+  let when = "";
+  if (nx) {
+    const tomorrow = addDays(ds, 1);
+    when = sameDay(nx.s, now) ? "" : sameDay(nx.s, tomorrow) ? "Amanhã, " : `${cap(WDAYS[nx.s.getDay()].split("-")[0])}, ${nx.s.getDate()}/${pad(nx.s.getMonth() + 1)}, `;
+  }
+  $("nextBox").innerHTML = nx
+    ? `<h4>${esc(nx.title)}</h4><div class="mt">${when}${hm(nx.s)} às ${hm(nx.e)}${nx.location ? " · " + esc(nx.location) : ""}</div>`
+    : `<h4 class="none">Nada mais programado</h4>`;
+
+  $("stDay").textContent = evs.length;
+  const mon = monday(now);
+  const ids = new Set();
+  for (let i = 0; i < 7; i++) eventsOn(addDays(mon, i)).forEach((e) => ids.add(e));
+  $("stWeek").textContent = ids.size;
+}
+
+function renderWeek(now) {
+  const mon = monday(now), today = dayStart(now);
+  let h = "";
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(mon, i), evs = eventsOn(d), MAX = 7;
+    const cls = sameDay(d, now) ? "today" : d < today ? "past" : "";
+    h += `<div class="wcol ${cls}"><div class="wh"><span class="wn">${d.getDate()}</span><span class="wd">${WD3[d.getDay()]}</span></div><div class="wl">`;
+    h += evs.length
+      ? evs.slice(0, MAX).map((e) => `<div class="wev" style="${sty(e)}"><div class="t">${e.allDay ? "Dia todo" : hm(e.s) + " – " + hm(e.e)}</div><div class="n">${esc(e.title)}</div></div>`).join("") +
+        (evs.length > MAX ? `<div class="wmore">+${evs.length - MAX} atividades</div>` : "")
+      : `<div class="wempty">Sem atividades</div>`;
+    h += `</div></div>`;
+  }
+  $("week").innerHTML = h;
+}
+
+function renderMonth(now) {
+  const { from, to } = gridRange(now);
+  const rows = Math.round((to - from) / (7 * 864e5));
+  const MAX = rows > 5 ? 2 : 3;
+  const m = $("month");
+  m.style.gridTemplateRows = `34px repeat(${rows},1fr)`;
+  let h = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map((x) => `<div class="mh">${x}</div>`).join("");
+  for (let d = from; d < to; d = addDays(d, 1)) {
+    const out = d.getMonth() !== now.getMonth();
+    const evs = out ? [] : eventsOn(d);
+    h += `<div class="mc ${out ? "out" : ""} ${sameDay(d, now) ? "today" : ""}"><div class="d">${d.getDate()}</div>` +
+      evs.slice(0, MAX).map((e) => `<div class="chip" style="${sty(e)}">${e.allDay || !sameDay(e.s, d) ? "" : hm(e.s) + " "}${esc(e.title)}</div>`).join("") +
+      (evs.length > MAX ? `<div class="more">+${evs.length - MAX} atividades</div>` : "") + `</div>`;
+  }
+  m.innerHTML = h;
+}
+
+/* ================= Rotação Dia → Semana → Mês ================= */
+let cur = 0, timer = null, paused = false;
+function setTitles(now) {
+  const mon = monday(now), sun = addDays(mon, 6);
+  const wk = mon.getMonth() === sun.getMonth()
+    ? `${mon.getDate()} a ${sun.getDate()} de ${MONTHS[sun.getMonth()]}`
+    : `${mon.getDate()} de ${MONTHS[mon.getMonth()]} a ${sun.getDate()} de ${MONTHS[sun.getMonth()]}`;
+  const T = [["Hoje", `${WDAYS[now.getDay()]}, ${now.getDate()} de ${MONTHS[now.getMonth()]}`], ["Esta semana", wk], [cap(MONTHS[now.getMonth()]), String(now.getFullYear())]];
+  $("vTitle").textContent = T[cur][0];
+  $("vSub").textContent = T[cur][1];
+}
+function show(v) {
+  cur = v;
+  document.querySelectorAll(".view").forEach((el, i) => el.classList.toggle("on", i === v));
+  document.querySelectorAll(".tab").forEach((el, i) => {
+    el.classList.remove("on"); void el.offsetWidth; el.classList.toggle("on", i === v);
+    el.style.setProperty("--dur", DUR[i] + "ms");
+    el.querySelector(".prog").style.animationPlayState = paused ? "paused" : "running";
+  });
+  document.querySelectorAll("#ctrl [data-v]").forEach((b, i) => b.classList.toggle("on", i === v));
+  setTitles(new Date());
+  clearTimeout(timer);
+  if (!paused) timer = setTimeout(() => show((cur + 1) % 3), DUR[v]);
+}
+
+/* ================= Relógio e atualização ================= */
+let lastMinute = "", lastDay = ymd(new Date());
+function tick() {
+  const now = new Date();
+  $("clock").textContent = hm(now);
+  if (hm(now) !== lastMinute) {
+    lastMinute = hm(now);
+    if (ymd(now) !== lastDay) { lastDay = ymd(now); load(); }   // virou o dia
+    else renderAll();
+  }
+}
+
+/* ================= Controles ================= */
+document.querySelectorAll("#ctrl [data-v]").forEach((b) => (b.onclick = () => show(+b.dataset.v)));
+$("bPause").onclick = () => { paused = !paused; $("bPause").textContent = paused ? "Continuar" : "Pausar"; $("bPause").classList.toggle("on", paused); show(cur); };
+$("bFull").onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}));
+document.addEventListener("fullscreenchange", () => { $("bFull").textContent = document.fullscreenElement ? "Sair da tela cheia" : "⛶ Tela cheia"; });
+addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") show((cur + 1) % 3);
+  if (e.key === "ArrowLeft") show((cur + 2) % 3);
+  if (e.key === "f" || e.key === "F") $("bFull").click();
+  if (e.key === " ") $("bPause").click();
+});
+
+// Esconde controles e cursor após 3s sem mexer o mouse
+let idleT;
+function wake() { document.body.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add("idle"), 3000); }
+["mousemove", "mousedown", "keydown", "touchstart"].forEach((ev) => addEventListener(ev, wake));
+
+// Impede a tela de apagar (quando o navegador permite)
+async function keepAwake() { try { await navigator.wakeLock?.request("screen"); } catch {} }
+document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && keepAwake());
+
+// Escala o palco 1920x1080 para qualquer tela
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); $("stage").style.transform = `translate(-50%,-50%) scale(${s})`; }
+addEventListener("resize", () => { fit(); renderAll(); });
+
+/* ================= Início ================= */
+fit(); wake(); keepAwake(); show(0);
+showMsg("Carregando…", "");
+load();
+setInterval(load, REFRESH_MS);
+setInterval(tick, 1000); tick();
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Administração · Calendário FFA</title>
+<link rel="icon" href="/img/logodouradafund.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#08273A;--red:#EE3137;--ink:#1f2937;--gray:#6b7280;--gray2:#9ca3af;--line:#e5e7eb;--bg:#f3f4f6;--bg2:#f9fafb;--r:8px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;font-family:Inter,system-ui,sans-serif;color:var(--ink);
+    background:linear-gradient(rgba(8,39,58,.82),rgba(8,39,58,.82)),url("/img/FachadaFFA.png") center/cover fixed,var(--navy);
+    display:flex;align-items:flex-start;justify-content:center;padding:48px 16px}
+  .box{width:100%;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .top{padding:26px 32px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px}
+  .logo{width:58px;height:58px;background:var(--navy);border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .logo img{width:42px;height:42px}
+  .top h1{font-size:22px;font-weight:700;color:var(--navy)}
+  .top p{font-size:14px;color:var(--gray)}
+  .top .right{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--gray)}
+  .hidden{display:none!important}
+  button,.btn{font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+  button:disabled{opacity:.5;cursor:default}
+  .pri{background:var(--navy);border-color:var(--navy);color:#fff}
+  .danger{color:#b91c1c}
+
+  /* Login */
+  #login{max-width:460px;margin-top:8vh}
+  #login form{padding:30px 32px 34px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+  #login label{font-size:14px;font-weight:600}
+  #login input{font:inherit;font-size:17px;padding:12px 14px;border:1px solid #d1d5db;border-radius:var(--r);background:#fff}
+  #login button{margin-top:10px;font-size:16px;padding:13px}
+  .err{color:#b91c1c;font-size:14px;min-height:20px}
+  .foot{text-align:center;font-size:13px;color:var(--gray2);padding:14px;border-top:1px solid var(--line)}
+
+  /* Admin */
+  #admin{max-width:1000px}
+  .sec{padding:4px 32px;background:var(--bg)}
+  .blk{padding:22px 0;border-bottom:1px solid var(--line)} .blk:last-child{border-bottom:0}
+  .bh{display:flex;align-items:center;gap:12px}
+  .bh .n{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .bh h2{font-size:18px;font-weight:600}
+  .hint{font-size:14px;color:var(--gray);margin:6px 0 12px 40px;line-height:1.5}
+  .in{margin-left:40px}
+  .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+  select,input[type=text]{font:inherit;font-size:14px;padding:9px 12px;border:1px solid #d1d5db;border-radius:var(--r);background:#fff}
+  input[readonly]{flex:1;min-width:260px;color:var(--gray)}
+  .gconn{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-top:12px}
+  .gconn .g{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:#4285F4;flex-shrink:0}
+  .gconn .tx{flex:1} .gconn b{font-size:15px} .gconn b.ok{color:#059669} .gconn p{font-size:13px;color:var(--gray)}
+  .cals{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .ch,.cr{display:grid;grid-template-columns:1fr 120px 150px;align-items:center;padding:9px 16px;gap:10px}
+  .ch{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--gray2);background:var(--bg2);border-bottom:1px solid var(--line)}
+  .cr{font-size:14px;border-bottom:1px solid var(--line)} .cr:last-child{border-bottom:0}
+  .cr input[type=color]{width:44px;height:28px;border:1px solid var(--line);border-radius:6px;padding:2px;background:#fff;cursor:pointer}
+  .cr .reset{font-size:12px;color:var(--gray);cursor:pointer;margin-left:6px;text-decoration:underline}
+  .sw{position:relative;width:46px;height:26px;border-radius:999px;background:#d1d5db;cursor:pointer;flex-shrink:0;transition:background .2s;border:0;padding:0}
+  .sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+  .sw.on{background:var(--navy)} .sw.on:after{left:23px}
+  .bh .sw{margin-left:auto}
+  .warn{margin:12px 0 0;padding:12px 14px;border-radius:var(--r);background:#fef3c7;color:#92400e;font-size:14px}
+  .act{padding:18px 32px;display:flex;align-items:center;justify-content:flex-end;gap:10px;border-top:1px solid var(--line)}
+  .act .status{margin-right:auto;font-size:14px;color:var(--gray)}
+  #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.3s;background:var(--ink);color:#fff;padding:12px 20px;border-radius:var(--r);font-size:14px;pointer-events:none}
+  #toast.on{opacity:1;transform:translateX(-50%)}
+  @media (max-width:640px){.ch,.cr{grid-template-columns:1fr 70px 60px}.hint,.in{margin-left:0}.sec,.top,.act{padding-left:18px;padding-right:18px}}
+</style>
+</head>
+<body>
+
+<!-- ============ Login ============ -->
+<div class="box hidden" id="login">
+  <div class="top">
+    <div class="logo"><img src="/img/LogoFundBranca.svg" alt=""></div>
+    <div><h1>Calendário FFA</h1><p>Área administrativa</p></div>
+  </div>
+  <form id="fLogin">
+    <label for="u">Usuário</label>
+    <input id="u" autocomplete="username" required>
+    <label for="p">Senha</label>
+    <input id="p" type="password" autocomplete="current-password" required>
+    <div class="err" id="lErr"></div>
+    <button class="pri" id="bLogin">Entrar</button>
+  </form>
+  <div class="foot">© Fundação Francisco de Assis</div>
+</div>
+
+<!-- ============ Administração ============ -->
+<div class="box hidden" id="admin">
+  <div class="top">
+    <div class="logo"><img src="/img/LogoFundBranca.svg" alt=""></div>
+    <div><h1>Administração</h1><p>Configurações da tela de calendário</p></div>
+    <div class="right"><span id="who"></span><button id="bOut">Sair</button></div>
+  </div>
+
+  <div class="sec">
+    <!-- 1. Google -->
+    <div class="blk">
+      <div class="bh"><span class="n">1</span><h2>Google Agenda da Fundação</h2></div>
+      <div class="in">
+        <div class="gconn">
+          <div class="g">G</div>
+          <div class="tx"><b id="gStatus"></b><p id="gAcc"></p></div>
+          <a class="btn pri" id="gConnect" href="/api/calendario/google">Conectar com Google</a>
+          <button class="danger hidden" id="gDisc">Desconectar</button>
+        </div>
+        <div class="warn hidden" id="gWarn"></div>
+        <div class="cals hidden" id="cals"></div>
+      </div>
+    </div>
+
+    <!-- 2. Avisos -->
+    <div class="blk">
+      <div class="bh"><span class="n">2</span><h2>Faixa de avisos</h2><button class="sw" id="swAv" aria-label="Ativar avisos"></button></div>
+      <p class="hint">Mostra no rodapé da TV os eventos da agenda escolhida, apenas durante as datas de cada um.
+        Comece o título com <b>!</b> ou <b>URGENTE</b> para destacar em vermelho.</p>
+      <div class="in row">Agenda dos avisos: <select id="avCal"></select></div>
+    </div>
+
+    <!-- 3. Link da TV -->
+    <div class="blk">
+      <div class="bh"><span class="n">3</span><h2>Link da TV</h2></div>
+      <p class="hint">Abra este endereço no navegador da TV. Só quem tem o link vê o calendário, e a TV não precisa de senha.
+        Se o link vazar, gere um novo: o anterior para de funcionar.</p>
+      <div class="in row">
+        <input type="text" readonly id="tvUrl">
+        <button id="bCopy">Copiar</button>
+        <a class="btn" id="bOpen" target="_blank" rel="noopener">Abrir</a>
+        <button id="bNew">Gerar novo link</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="act"><span class="status" id="status"></span><button id="bReload">Descartar alterações</button><button class="pri" id="bSave">Salvar</button></div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let CFG = null, dirty = false;
+
+function toast(t) { $("toast").textContent = t; $("toast").classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").classList.remove("on"), 3500); }
+function setDirty(v) { dirty = v; $("status").textContent = v ? "Alterações não salvas" : ""; }
+
+async function api(path, body) {
+  const r = await fetch(path, body
+    ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), credentials: "same-origin" }
+    : { credentials: "same-origin", cache: "no-store" });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401 && path !== "/api/calendario/auth") { showLogin(); throw new Error(j.error); }
+  if (!r.ok) throw new Error(j.error || `Erro ${r.status}`);
+  return j;
+}
+
+/* ---------- Login ---------- */
+function showLogin() { $("admin").classList.add("hidden"); $("login").classList.remove("hidden"); $("u").focus(); }
+$("fLogin").onsubmit = async (e) => {
+  e.preventDefault();
+  $("lErr").textContent = ""; $("bLogin").disabled = true;
+  try {
+    await api("/api/calendario/auth", { action: "login", user: $("u").value, password: $("p").value });
+    $("p").value = "";
+    await openAdmin();
+  } catch (err) { $("lErr").textContent = err.message; }
+  $("bLogin").disabled = false;
+};
+$("bOut").onclick = async () => { if (dirty && !confirm("Sair sem salvar as alterações?")) return; await api("/api/calendario/auth", { action: "logout" }).catch(() => {}); setDirty(false); showLogin(); };
+
+/* ---------- Admin ---------- */
+async function openAdmin() {
+  const me = await api("/api/calendario/auth");
+  if (!me.logged) return showLogin();
+  $("who").textContent = me.user;
+  $("login").classList.add("hidden"); $("admin").classList.remove("hidden");
+  $("status").textContent = "Carregando…";
+  CFG = await api("/api/calendario/admin");
+  render(); setDirty(false);
+}
+
+function render() {
+  const g = CFG.google;
+  $("gStatus").textContent = g.connected ? "Conectado" : "Nenhuma conta vinculada";
+  $("gStatus").className = g.connected ? "ok" : "";
+  $("gAcc").textContent = g.connected ? (g.email || "Conta Google da Fundação") : "Entre com a conta Google da Fundação para escolher as agendas que aparecem na TV.";
+  $("gConnect").textContent = g.connected ? "Trocar conta" : "Conectar com Google";
+  $("gConnect").classList.toggle("pri", !g.connected);
+  $("gDisc").classList.toggle("hidden", !g.connected);
+  $("gWarn").classList.toggle("hidden", !CFG.warning);
+  $("gWarn").textContent = CFG.warning || "";
+
+  const cals = $("cals");
+  cals.classList.toggle("hidden", !g.connected || !CFG.calendars.length);
+  cals.innerHTML = `<div class="ch"><span>Agenda</span><span>Cor na TV</span><span>Exibir no calendário</span></div>` +
+    CFG.calendars.map((c, i) => `<div class="cr"><span>${esc(c.name)}</span>
+      <span><input type="color" value="${esc(c.color)}" data-i="${i}" title="Cor do Google: ${esc(c.googleColor)}">${c.color.toLowerCase() !== c.googleColor.toLowerCase() ? `<span class="reset" data-r="${i}">padrão</span>` : ""}</span>
+      <span><button class="sw ${c.show ? "on" : ""}" data-s="${i}" aria-label="Exibir ${esc(c.name)}"></button></span></div>`).join("");
+  cals.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => { const c = CFG.calendars[b.dataset.s]; c.show = !c.show; b.classList.toggle("on", c.show); setDirty(true); });
+  cals.querySelectorAll("input[type=color]").forEach((inp) => inp.oninput = () => { CFG.calendars[inp.dataset.i].color = inp.value; setDirty(true); });
+  cals.querySelectorAll("[data-r]").forEach((r) => r.onclick = () => { const c = CFG.calendars[r.dataset.r]; c.color = c.googleColor; render(); setDirty(true); });
+
+  $("swAv").classList.toggle("on", !!CFG.avisos.on);
+  $("avCal").innerHTML = `<option value="">— escolha —</option>` + CFG.calendars.map((c) => `<option value="${esc(c.id)}" ${c.id === CFG.avisos.calendarId ? "selected" : ""}>${esc(c.name)}</option>`).join("");
+  $("avCal").disabled = !CFG.avisos.on || !g.connected;
+  $("swAv").disabled = !g.connected;
+
+  $("tvUrl").value = CFG.tvUrl;
+  $("bOpen").href = CFG.tvUrl;
+}
+
+$("swAv").onclick = () => { CFG.avisos.on = !CFG.avisos.on; render(); setDirty(true); };
+$("avCal").onchange = () => { CFG.avisos.calendarId = $("avCal").value; setDirty(true); };
+
+$("bSave").onclick = async () => {
+  $("bSave").disabled = true;
+  try {
+    CFG = await api("/api/calendario/admin", {
+      action: "save",
+      calendars: CFG.calendars.map(({ id, show, color }) => ({ id, show, color })),
+      avisos: CFG.avisos,
+    });
+    render(); setDirty(false);
+    toast("Salvo. A TV atualiza em até 5 minutos.");
+  } catch (err) { toast(err.message); }
+  $("bSave").disabled = false;
+};
+$("bReload").onclick = () => openAdmin().catch((e) => toast(e.message));
+
+$("gDisc").onclick = async () => {
+  if (!confirm("Desconectar a conta Google? A TV deixa de mostrar os eventos até você conectar de novo.")) return;
+  try { CFG = await api("/api/calendario/admin", { action: "disconnect" }); render(); setDirty(false); toast("Conta Google desconectada."); }
+  catch (err) { toast(err.message); }
+};
+$("gConnect").onclick = (e) => { if (dirty && !confirm("Há alterações não salvas. Continuar mesmo assim?")) e.preventDefault(); };
+
+$("bCopy").onclick = async () => {
+  try { await navigator.clipboard.writeText($("tvUrl").value); } catch { $("tvUrl").select(); document.execCommand("copy"); }
+  toast("Link copiado.");
+};
+$("bNew").onclick = async () => {
+  if (!confirm("Gerar um novo link? A TV com o link atual vai parar de funcionar até você abrir o novo link nela.")) return;
+  try { const r = await api("/api/calendario/admin", { action: "newToken" }); CFG.tvUrl = r.tvUrl; render(); toast("Novo link gerado. Atualize o endereço na TV."); }
+  catch (err) { toast(err.message); }
+};
+
+addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+// Mensagem ao voltar do Google
+const gq = new URLSearchParams(location.search).get("google");
+if (gq) {
+  history.replaceState(null, "", location.pathname);
+  setTimeout(() => toast({
+    ok: "Conta Google conectada. Escolha as agendas e clique em Salvar.",
+    cancelado: "Conexão com o Google cancelada.",
+    "sem-token": "O Google não enviou a permissão completa. Tente conectar de novo.",
+  }[gq] || "Não foi possível conectar ao Google. Tente de novo."), 300);
+}
+
+openAdmin().catch((e) => { if ($("admin").classList.contains("hidden")) showLogin(); toast(e.message); });
+</script>
+</body>
+</html>
