@@ -1,5 +1,6 @@
 
 .rodape{
+    position: relative;
     padding: 1rem;
     background-color: var(--cor-rodape);
 }
@@ -71,4 +72,21 @@
     .rodape-listacompleta{
         display: none;
     }
+}
+
+/* Atalho discreto para a área restrita (/admin) */
+.rodape-restrita{
+    position: absolute;
+    right: 1.2rem;
+    bottom: 1rem;
+    color: var(--cor-rodape-fonte);
+    opacity: .3;
+    line-height: 0;
+    padding: 6px;
+    border-radius: 50%;
+    transition: opacity .2s;
+}
+.rodape-restrita:hover,
+.rodape-restrita:focus-visible{
+    opacity: .8;
 }
