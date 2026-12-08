@@ -40,11 +40,6 @@
           "nome": "Manuela Sousa",
           "cargo": "Instrutor de Informática",
           "foto": "/assets/Colaboradores/Manuela.jpg"
-        },
-        {
-          "nome": "Vinícius Monteiro",
-          "cargo": "Instrutor de Informática",
-          "foto": "/assets/Colaboradores/Vinicius.jpg"
         }
       ]
     },
@@ -72,9 +67,9 @@
           "foto": "/assets/Colaboradores/Sirlene.jpg"
         },
         {
-          "nome": "José Geraldo Teixeira",
-          "cargo": "Vigia",
-          "foto": "/assets/Colaboradores/JoseGeraldo.jpg"
+          "nome": "Ângela Sena",
+          "cargo": "Aux. Serviços Gerais",
+          "foto": "/assets/uploads/angela-sena-67c9f709.jpg"
         }
       ]
     },
@@ -97,9 +92,9 @@
           "foto": "/assets/Colaboradores/Carlos.jpg"
         },
         {
-          "nome": "Julio César Vieira",
-          "cargo": "Oficineiro de Podcast",
-          "foto": "/assets/Colaboradores/Julio.JPG"
+          "nome": "José Geraldo Teixeira",
+          "cargo": "Vigia",
+          "foto": "/assets/Colaboradores/JoseGeraldo.jpg"
         }
       ]
     }
