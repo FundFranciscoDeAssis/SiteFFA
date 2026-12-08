@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /calendario/
+Disallow: /api/
+
+Sitemap: https://www.fundacaofranciscodeassis.com.br/sitemap.xml
